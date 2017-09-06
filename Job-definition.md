@@ -59,7 +59,7 @@ This setup runs NodeA simultaneously for all samples. Only when all NodeA instan
 
 > Note: When one of these specifications is not useful for the job (i.e. it is not dependent on a previous job or provides only final output data), the line can be left out.
 
-> Note: While writing the wiki I feel the `provides`/`requires` approach is more of a burden than a blessing in the current form, perhaps using only `requires` and specifying je node name instead is easier.
+> Note: While writing the wiki I feel the `provides`/`requires` approach is more of a burden than a blessing in the current form, perhaps using only `requires` and specifying the node name it depends on is easier.
 
 # Commands
 
