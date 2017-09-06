@@ -33,6 +33,22 @@ When running RoStr, we add the variable that should be declared before the pipel
 ./rostr path/to/input path/to/output_dir MY_VAR=~/my.file ./pipelines/your/pipeline.sh
 ```
 
+To go all out with this idea, this would define a variable `MY_VAR` used in the pipeline, overwrite the settings in `pipeline.sh` with those in `mysettings.sh`, extend the pipeline with `extrapipe.sh`, and change the scheduler to local for this run instead of the default defined anywhere in the previous files:
+
+```
+./rostr \
+    path/to/input path/to/output_dir \
+    MY_VAR=~/my.file \
+    ./pipelines/your/pipeline.sh \
+    ./pipelines/your/mysettings.sh \
+    ./pipelines/your/extrapipe.sh \
+    SCHEDULER=local
+```
+
+Where the the extension in `extrapipe.sh` is possible by simple string concatenation:
+```
+PIPELINE="$PIPELINE stepC stepD"
+```
 
 # Folder and file structure
 
