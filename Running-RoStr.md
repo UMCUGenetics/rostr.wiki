@@ -48,7 +48,7 @@ To go all out with this idea, this would define a variable `MY_VAR` used in the 
 
 Where the the extension in `extrapipe.sh` is possible by simple string concatenation:
 ```
-PIPELINE="$PIPELINE stepC stepD"
+PIPELINE="$PIPELINE nodeExtraA nodeExtraB"
 ```
 
 # Folder and file structure
