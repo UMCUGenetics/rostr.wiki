@@ -21,6 +21,7 @@ In short, the functionality works as follows:
 -- If it is not, declare it.  
 
 > Note: The Bash command `source` causes whatever file it sources is run as if its contents were part of the rostr.sh scripts.  
+
 > Note: Declare turns something like MYVAR=5 into an accessible variable `$MYVAR` which evaluates to `5`.
 
 The declarations and pipeline definitions are applied in the order they appear in the execution call. A variable declared after a pipeline definition will not be accessible for the logic written in the pipeline itself (but will be available at runtime for any node using it).
