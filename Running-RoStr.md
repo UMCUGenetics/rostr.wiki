@@ -36,6 +36,19 @@ When running RoStr, we add the variable that should be declared before the pipel
 
 # Folder and file structure
 
+Upon starting, RoStr makes a basic folder structure for the output. Every sample supplied gets its own sub directory, and a special 'wide' directory is made for pipeline steps that combine all data.
+```
+...output/
+...output/sampleA/
+...output/sampleA/log/
+...output/sampleB/
+...output/sampleB/log/
+...
+...output/wide/
+...output/wide/log/
+```
+The `/log/` directories contain the scheduler log files, both error and stdout. Should a job fail, this is the directory you should be looking in.
+
 # Cancel
 
 RoStr is not an 'active' pipeline framework. There is no script sitting around until the pipeline is completely finished, checking every output for correctness and only submitting jobs ('nodes') when previous ones were finished. By design, it is 'submit-and-forget'. Hence, it does not cancel a (partially) submitted pipeline upon an error. 
