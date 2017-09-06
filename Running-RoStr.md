@@ -53,11 +53,11 @@ The `/log/` directories contain the scheduler log files, both error and stdout. 
 
 RoStr is not an 'active' pipeline framework. There is no script sitting around until the pipeline is completely finished, checking every output for correctness and only submitting jobs ('nodes') when previous ones were finished. By design, it is 'submit-and-forget'. Hence, it does not cancel a (partially) submitted pipeline upon an error. 
 
+> Note: Unless ran using the `local` scheduler, then RoStr will just run every node in the pipeline by itself and therefore stick around, of course.
+
 To figure out easily what jobs have been submitted and should be cancelled when you'd like to stop the pipeline, every job submitted has it's ID stored to the file `jobids-<timestamp>` in the output directory. A simple script should be able to read and cancel every jobid in this file, as I'm currently experimenting with for the 2-step submission for SGE.
 
 Any error in a job disabling the rest of the pipeline usually leads to subsequent jobs failing, thus while needlessly populating the job queue of an HPC, it's unlikely to waste severe amounts of compute time. However, if possible I will look into automatic cancelation options should a job produce an error.
-
-> Note: Unless ran using the `local` scheduler, then RoStr will just run every node in the pipeline by itself and therefore stick around, of course.
 
 # Config
 
